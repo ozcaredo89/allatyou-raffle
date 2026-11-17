@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import SocialLinks from './SocialLinks';
 
 // Real winners of previous raffles. Photos are crops of the promo collage
 // supplied by the raffle owner (public/winners/). Edit this list to add/remove entries.
@@ -23,7 +24,6 @@ const WINNERS: { src: string; alt: string; caption: string }[] = [
   },
 ];
 
-const INSTAGRAM_URL = 'https://www.instagram.com/jersonfranco_?igsh=a3RsamZqcHVtMG9y&utm_source=qr';
 
 export default function WinnersStrip() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -104,18 +104,12 @@ export default function WinnersStrip() {
         ))}
       </ul>
 
-      <p className="mt-3 text-center text-xs text-zinc-500">
-        Más entregas en{' '}
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-bold text-pink-400 hover:text-pink-300 underline underline-offset-2"
-        >
-          nuestro Instagram
-        </a>
-        .
-      </p>
+      <div className="mt-4 flex flex-col items-center justify-center gap-2.5">
+        <p className="text-xs md:text-sm font-semibold text-zinc-400 text-center">
+          Más entregas, testimonios y en vivo en nuestras redes:
+        </p>
+        <SocialLinks size="sm" />
+      </div>
 
       {current &&
         createPortal(
